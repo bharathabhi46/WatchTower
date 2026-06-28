@@ -69,7 +69,7 @@ export const getStats = asyncHandler(async (req, res) => {
   const scanModel = isFallbackMode() ? createMemoryScanModel() : Scan;
   const user = req.user._id;
   const [summary, byType, recent] = await Promise.all([
-    Scan.aggregate([
+    scanModel.aggregate([
       { $match: { user } },
       {
         $group: {
@@ -81,7 +81,7 @@ export const getStats = asyncHandler(async (req, res) => {
         }
       }
     ]),
-    Scan.aggregate([
+    scanModel.aggregate([
       { $match: { user } },
       { $group: { _id: '$type', count: { $sum: 1 }, averageRisk: { $avg: '$riskScore' } } },
       { $sort: { count: -1 } }

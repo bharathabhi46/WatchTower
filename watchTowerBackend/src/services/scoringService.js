@@ -27,6 +27,17 @@ const categoryFor = (type, content) => {
   return 'General Scam Risk';
 };
 
+const buildRequestSummary = (type, content) => {
+  const normalizedType = type === 'url' ? 'URL' : type === 'job' ? 'Job Post' : 'Message';
+  const preview = content.trim().slice(0, 120);
+  return `Request type: ${normalizedType}. Content preview: ${preview}${content.trim().length > 120 ? '...' : ''}`;
+};
+
+const buildResponseSummary = (score, verdict, category, signals) => {
+  const topSignals = signals.slice(0, 3).join('; ');
+  return `Response verdict: ${verdict} (${score}/100). Category: ${category}. Key indicators: ${topSignals}`;
+};
+
 export const heuristicAnalyze = ({ type, content }) => {
   const normalized = content.trim();
   const signals = [];
@@ -75,15 +86,22 @@ export const heuristicAnalyze = ({ type, content }) => {
     signals.push('No strong scam indicators were found, but manual verification is still recommended');
   }
 
+  const verdict = verdictForScore(score);
+  const category = categoryFor(type, normalized);
+  const explanation =
+    score >= 65
+      ? `The request appears highly suspicious because it combines pressure tactics, data theft cues, and potentially unsafe payment or credential requests.`
+      : `The request shows some suspicious characteristics, but the evidence is moderate. Independent verification is still recommended before taking action.`;
+
   return {
     riskScore: score,
-    verdict: verdictForScore(score),
-    category: categoryFor(type, normalized),
+    verdict,
+    category,
     signals,
-    explanation:
-      score >= 65
-        ? 'The content contains multiple high-risk scam indicators, including pressure tactics, sensitive-data requests, or unsafe payment patterns.'
-        : 'The content has limited scam indicators. WatchTower still recommends verifying the sender, domain, and request through an independent trusted channel.',
+    explanation,
+    requestSummary: buildRequestSummary(type, normalized),
+    responseSummary: buildResponseSummary(score, verdict, category, signals),
+    confidence: Math.min(98, Math.max(60, score + (signals.length > 3 ? 8 : 0))),
     suggestions: [
       'Do not share passwords, OTPs, bank details, or identity documents through links or chat.',
       'Verify the sender or organization using an official website, phone number, or known contact.',
@@ -102,6 +120,9 @@ export const normalizeAiResult = (result, fallback) => {
     category: result.category || fallback.category,
     signals: Array.isArray(result.signals) && result.signals.length ? result.signals.slice(0, 8) : fallback.signals,
     explanation: result.explanation || fallback.explanation,
+    requestSummary: result.requestSummary || fallback.requestSummary,
+    responseSummary: result.responseSummary || fallback.responseSummary,
+    confidence: Number.isFinite(Number(result.confidence)) ? Number(result.confidence) : fallback.confidence,
     suggestions: Array.isArray(result.suggestions) && result.suggestions.length ? result.suggestions.slice(0, 6) : fallback.suggestions
   };
 };

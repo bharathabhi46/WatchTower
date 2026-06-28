@@ -116,12 +116,24 @@ export const Scan = () => {
               </div>
             </div>
 
-            <div className="rounded-lg bg-panel p-4">
+            <div className="space-y-3 rounded-lg bg-panel p-4">
               <div className="flex items-center gap-2 text-sm font-black text-ink">
                 <AlertCircle size={18} />
                 AI explanation
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-700">{result.explanation}</p>
+              <p className="text-sm leading-6 text-slate-700">{result.explanation}</p>
+              <div className="rounded-md border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                <p className="font-semibold text-ink">Request summary</p>
+                <p className="mt-1">{result.requestSummary}</p>
+              </div>
+              <div className="rounded-md border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                <p className="font-semibold text-ink">Response summary</p>
+                <p className="mt-1">{result.responseSummary}</p>
+              </div>
+              <div className="flex items-center justify-between rounded-md border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                <span className="font-semibold text-ink">Confidence</span>
+                <span className="font-black text-ink">{Math.round(result.confidence || 0)}%</span>
+              </div>
             </div>
 
             <div>
