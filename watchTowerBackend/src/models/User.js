@@ -1,6 +1,6 @@
-import bcrypt from 'bcryptjs';
-import mongoose from 'mongoose';
-import validator from 'validator';
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+import validator from "validator";
 
 const userSchema = new mongoose.Schema(
   {
@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema(
       required: true,
       trim: true,
       minlength: 2,
-      maxlength: 80
+      maxlength: 80,
     },
     email: {
       type: String,
@@ -17,35 +17,35 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      validate: [validator.isEmail, 'Please provide a valid email address']
+      validate: [validator.isEmail, "Please provide a valid email address"],
     },
     password: {
       type: String,
       required: true,
       minlength: 8,
-      select: false
+      select: false,
     },
     organization: {
       type: String,
       trim: true,
       maxlength: 120,
-      default: ''
+      default: "",
     },
     role: {
       type: String,
-      enum: ['user', 'analyst', 'admin'],
-      default: 'user'
+      enum: ["user", "analyst", "admin"],
+      default: "user",
     },
     alertEmails: {
       type: [String],
-      default: []
-    }
+      default: [],
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-userSchema.pre('save', async function hashPassword(next) {
-  if (!this.isModified('password')) return next();
+userSchema.pre("save", async function hashPassword(next) {
+  if (!this.isModified("password")) return next();
   this.password = await bcrypt.hash(this.password, 12);
   next();
 });
@@ -61,4 +61,4 @@ userSchema.methods.toJSON = function toJSON() {
   return user;
 };
 
-export const User = mongoose.model('User', userSchema);
+export const User = mongoose.model("User", userSchema);

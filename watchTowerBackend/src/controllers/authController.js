@@ -1,20 +1,27 @@
+import { isFallbackMode } from '../config/db.js';
 import { User } from '../models/User.js';
+import { createMemoryUserModel } from '../utils/memoryStore.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { signToken } from '../utils/token.js';
 
-const authResponse = (user) => ({
-  token: signToken(user._id),
-  user
-});
+const authResponse = (user) => {
+  const payload = typeof user.toJSON === 'function' ? user.toJSON() : { ...user };
+  delete payload.password;
+  return {
+    token: signToken(user._id),
+    user: payload
+  };
+};
 
 export const signup = asyncHandler(async (req, res) => {
-  const existing = await User.findOne({ email: req.body.email });
+  const userModel = isFallbackMode() ? createMemoryUserModel() : User;
+  const existing = await userModel.findOne({ email: req.body.email });
   if (existing) {
     throw new ApiError(409, 'An account with this email already exists');
   }
 
-  const user = await User.create({
+  const user = await userModel.create({
     name: req.body.name,
     email: req.body.email,
     password: req.body.password,
@@ -25,7 +32,10 @@ export const signup = asyncHandler(async (req, res) => {
 });
 
 export const login = asyncHandler(async (req, res) => {
-  const user = await User.findOne({ email: req.body.email }).select('+password');
+  const userModel = isFallbackMode() ? createMemoryUserModel() : User;
+  const user = isFallbackMode()
+    ? await userModel.findOne({ email: req.body.email })
+    : await User.findOne({ email: req.body.email }).select('+password');
   if (!user || !(await user.comparePassword(req.body.password))) {
     throw new ApiError(401, 'Invalid email or password');
   }

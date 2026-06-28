@@ -1,69 +1,69 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const scanSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
-      index: true
+      index: true,
     },
     type: {
       type: String,
-      enum: ['message', 'url', 'job'],
-      required: true
+      enum: ["message", "url", "job"],
+      required: true,
     },
     content: {
       type: String,
       required: true,
       trim: true,
-      maxlength: 12000
+      maxlength: 12000,
     },
     riskScore: {
       type: Number,
       required: true,
       min: 0,
-      max: 100
+      max: 100,
     },
     verdict: {
       type: String,
-      enum: ['Low Risk', 'Suspicious', 'High Risk', 'Critical'],
-      required: true
+      enum: ["Low Risk", "Suspicious", "High Risk", "Critical"],
+      required: true,
     },
     category: {
       type: String,
       required: true,
-      default: 'Unknown'
+      default: "Unknown",
     },
     signals: {
       type: [String],
-      default: []
+      default: [],
     },
     explanation: {
       type: String,
-      required: true
+      required: true,
     },
     suggestions: {
       type: [String],
-      default: []
+      default: [],
     },
     model: {
       type: String,
-      default: 'heuristic'
+      default: "heuristic",
     },
     saved: {
       type: Boolean,
-      default: false
+      default: false,
     },
     emailed: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 scanSchema.index({ user: 1, createdAt: -1 });
 scanSchema.index({ user: 1, saved: 1 });
 
-export const Scan = mongoose.model('Scan', scanSchema);
+export const Scan = mongoose.model("Scan", scanSchema);
