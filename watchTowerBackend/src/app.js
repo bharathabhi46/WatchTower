@@ -12,7 +12,9 @@ import { scanRoutes } from './routes/scanRoutes.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const frontendDist = path.join(__dirname, '../watchTowerFrontend/dist');
+const frontendDist = path.join(__dirname, '../../watchTowerFrontend/dist');
+
+console.log('Serving frontend from', frontendDist);
 
 export const app = express();
 
