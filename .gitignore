@@ -12,3 +12,4 @@ coverage
 .vercel
 .render
 .npm-cache
+.history

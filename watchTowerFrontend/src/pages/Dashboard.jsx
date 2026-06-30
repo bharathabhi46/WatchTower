@@ -62,14 +62,17 @@ export const Dashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 rounded-[32px] bg-white/90 p-6 shadow-soft md:flex-row md:items-end md:p-8">
         <div>
-          <h1 className="text-3xl font-black text-ink">Threat dashboard</h1>
-          <p className="mt-1 text-sm text-slate-600">Risk trends, scan volume, and recent detections across your workspace.</p>
+          <h1 className="text-3xl font-black text-slate-950">Threat dashboard</h1>
+          <p className="mt-2 text-sm text-slate-600">Risk trends, scan volume, and recent detections across your workspace.</p>
+        </div>
+        <div className="rounded-3xl bg-slate-950/5 px-4 py-3 text-sm font-semibold text-slate-700">
+          Updated in real time with AI risk signals.
         </div>
       </div>
 
-      {error && <div className="rounded-md bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</div>}
+      {error && <div className="rounded-[28px] bg-rose-50/80 px-4 py-3 text-sm font-medium text-rose-700 ring-1 ring-rose-200">{error}</div>}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total scans" value={summary.total || 0} helper="All analyzed items" />
@@ -79,22 +82,22 @@ export const Dashboard = () => {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <section className="surface p-5">
-          <div className="mb-4 flex items-center gap-2">
-            <Gauge size={19} />
-            <h2 className="text-lg font-black text-ink">Risk distribution</h2>
+        <section className="card-glow">
+          <div className="mb-4 flex items-center gap-3 text-slate-900">
+            <Gauge size={20} className="text-sky-500" />
+            <h2 className="text-lg font-black">Risk distribution</h2>
           </div>
-          <div className="h-72">
-            <Doughnut data={riskData} options={{ maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }} />
+          <div className="h-72 rounded-[28px] bg-white p-4 shadow-sm">
+            <Doughnut data={riskData} options={{ maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#475569' } } } }} />
           </div>
         </section>
-        <section className="surface p-5">
-          <div className="mb-4 flex items-center gap-2">
-            <ScanLine size={19} />
-            <h2 className="text-lg font-black text-ink">Scans by type</h2>
+        <section className="card-glow">
+          <div className="mb-4 flex items-center gap-3 text-slate-900">
+            <ScanLine size={20} className="text-cyan-500" />
+            <h2 className="text-lg font-black">Scans by type</h2>
           </div>
-          <div className="h-72">
-            <Bar data={typeData} options={{ maintainAspectRatio: false, plugins: { legend: { display: false } } }} />
+          <div className="h-72 rounded-[28px] bg-white p-4 shadow-sm">
+            <Bar data={typeData} options={{ maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f172a', titleColor: '#fff', bodyColor: '#e2e8f0' } } }} />
           </div>
         </section>
       </div>

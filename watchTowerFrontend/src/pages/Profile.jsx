@@ -36,11 +36,11 @@ export const Profile = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink">Profile</h1>
-        <p className="mt-1 text-sm text-slate-600">Manage analyst details and alert recipients.</p>
+        <h1 className="text-3xl font-black text-slate-950">Profile</h1>
+        <p className="mt-2 text-sm text-slate-600">Manage analyst details and alert recipients.</p>
       </div>
 
-      <form className="surface space-y-5 p-5 md:p-6" onSubmit={submit}>
+      <form className="card-glow space-y-6" onSubmit={submit}>
         <div className="flex items-center gap-2">
           <UserRound size={19} />
           <h2 className="text-lg font-black text-ink">User profile</h2>

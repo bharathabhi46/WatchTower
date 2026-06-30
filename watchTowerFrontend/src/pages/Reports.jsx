@@ -31,20 +31,20 @@ export const Reports = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 rounded-[32px] bg-white/90 p-6 shadow-soft md:flex-row md:items-end md:p-8">
         <div>
-          <h1 className="text-3xl font-black text-ink">Saved reports</h1>
-          <p className="mt-1 text-sm text-slate-600">Downloadable analysis records for escalations, training, and follow-up.</p>
+          <h1 className="text-3xl font-black text-slate-950">Saved reports</h1>
+          <p className="mt-2 text-sm text-slate-600">Downloadable analysis records for escalations, training, and follow-up.</p>
         </div>
-        <button className="btn-secondary" onClick={load} disabled={loading}>
+        <button className="btn-secondary rounded-3xl px-4 py-3" onClick={load} disabled={loading}>
           <RefreshCw size={18} />
           Refresh
         </button>
       </div>
 
-      {error && <div className="rounded-md bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</div>}
+      {error && <div className="rounded-[28px] bg-rose-50/80 px-4 py-3 text-sm font-medium text-rose-700 ring-1 ring-rose-200">{error}</div>}
 
-      <section className="surface p-5">
+      <section className="card-glow">
         <div className="mb-4 flex items-center gap-2">
           <FileText size={19} />
           <h2 className="text-lg font-black text-ink">Report library</h2>

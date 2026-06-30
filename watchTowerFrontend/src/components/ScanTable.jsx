@@ -21,14 +21,14 @@ export const ScanTable = ({ scans, onSaved }) => {
   };
 
   if (!scans?.length) {
-    return <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm font-medium text-slate-500">No scans yet.</div>;
+    return <div className="rounded-[28px] border border-dashed border-slate-300/80 bg-white/80 p-10 text-center text-sm font-medium text-slate-500">No scans yet.</div>;
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-soft">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-sm">
-          <thead className="bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
+          <thead className="bg-slate-950 text-left text-xs font-bold uppercase tracking-wide text-slate-200/80">
             <tr>
               <th className="px-4 py-3">Content</th>
               <th className="px-4 py-3">Category</th>
@@ -42,7 +42,7 @@ export const ScanTable = ({ scans, onSaved }) => {
             {scans.map((scan) => (
               <tr key={scan._id}>
                 <td className="max-w-xs px-4 py-3">
-                  <p className="truncate font-semibold text-ink">{scan.content}</p>
+                  <p className="truncate font-semibold text-slate-950">{scan.content}</p>
                   <p className="text-xs uppercase text-slate-500">{scan.type}</p>
                 </td>
                 <td className="px-4 py-3 font-medium text-slate-700">{scan.category}</td>

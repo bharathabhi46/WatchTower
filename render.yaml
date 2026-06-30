@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: watchtower-api
+    name: watchtower
     env: node
-    rootDir: server
+    rootDir: watchTowerBackend
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install && cd ../watchTowerFrontend && npm install --include=dev && npm run build
     startCommand: npm start
     autoDeploy: true
     envVars:
@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 10000
       - key: CLIENT_URL
-        sync: false
+        value: ""
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
@@ -35,6 +35,6 @@ services:
       - key: SMTP_PASS
         sync: false
       - key: SMTP_FROM
-        sync: false
+        value: WatchTower Alerts <alerts@example.com>
       - key: ALERT_RISK_THRESHOLD
         value: 70
